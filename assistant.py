@@ -1,11 +1,12 @@
 from apps import firefox, geany, terminal
 from commands import execute, register
 from logger import history, log
+from plugin_loader import list_plugins, load_plugins
 from system import cpu, disk, info, memory, pwd, status, top_memory, uptime
 from utils import date
 from version import show_version
 
-VERSION = "2.2"
+VERSION = "3.0"
 
 
 print("=" * 40)
@@ -35,6 +36,10 @@ register("firefox", firefox, "Internet browser")
 register("terminal", terminal, "System Terminal")
 register("date", date, "Show current date and time")
 register("history", history, "Show command history")
+
+
+load_plugins(register)
+register("plugins", list_plugins, "Show installed plugins")
 
 print("Debian Assistant")
 print("Type help or exit")

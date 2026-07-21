@@ -1,9 +1,17 @@
-import getpass
+# import getpass
 
-def hello():
-    user = getpass.getuser()
+# def hello():
+    # user = getpass.getuser()
 
-    print("=" * 40)
-    print(f"Hello, {user}!")
-    print("Welcome to Debian Personal Assistant.")
-    print("=" * 40)
+    # print("=" * 40)
+    # print(f"Hello, {user}!")
+    # print("Welcome to Debian Personal Assistant.")
+    # print("=" * 40)
+
+COMMAND = "hello"
+DESCRIPTION = "Say hello to the user"
+VERSION = "1.0"
+
+def run():
+    import getpass
+    print(f"Hello {getpass.getuser()}!")
