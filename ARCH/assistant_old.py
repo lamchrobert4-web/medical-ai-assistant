@@ -1,61 +1,117 @@
-from system import info, memory, top_memory, disk
-from files import find_file
-from apps import geany, firefox, terminal
+import os
+import platform
+import readline
+import socket
 
-print("=" * 40)
-print(" Debian Personal Assistant")
-print("=" * 40)
-print("Type 'help' for commands.\n")
+from apps import firefox, geany, terminal
+from files import find_file
+from system import cpu, disk, info, ls, memory, pwd, top_memory, uptime
+
+GREEN = "\033[92m"
+BLUE = "\033[94m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+RESET = "\033[0m"
+
+def banner():
+
+    print("=" * 50)
+    print(" Debian Personal Assistant v3.0")
+    print("=" * 50)
+
+    print("User      :", os.getenv("USER"))
+    print("Host      :", socket.gethostname())
+    print("Python    :", platform.python_version())
+    print("Directory :", os.getcwd())
+
+    print("=" * 50)
+
+
+def cmd_find():
+    filename = input("Filename: ")
+    find_file(filename)
+
+
+commands = {
+    "system": info,
+    "memory": memory,
+    "disk": disk,
+    "cpu": cpu,
+    "uptime": uptime,
+    "top": top_memory,
+    "ls": ls,
+    "pwd": pwd,
+    "geany": geany,
+    "firefox": firefox,
+    "terminal": terminal,
+    "find": cmd_find,
+}
+
+COMMANDS = list(commands.keys()) + ["help", "exit"]
+
+
+def completer(text, state):
+    matches = [c for c in COMMANDS if c.startswith(text)]
+    if state < len(matches):
+        return matches[state]
+    return None
+
+
+readline.set_completer(completer)
+readline.parse_and_bind("tab: complete")
+
+banner()
+
+print("Type 'help' to see available commands.")
 
 while True:
 
-    cmd = input("assistant> ").strip().lower()
+    # line = input("\nassistant> ").strip()
+    # ~ line = input(f"{os.getcwd()} > ").strip()
 
-    if cmd == "help":
+    prompt = (
+        GREEN
+        + os.getenv("USER")
+        + RESET
+        + "@"
+        + BLUE
+        + socket.gethostname()
+        + RESET
+        + ":"
+        + YELLOW
+        + os.getcwd()
+        + RESET
+        + "$ "
+    )
 
-        print("""
-Commands
---------
-help
-system
-memory
-disk
-top
-geany
-firefox
-terminal
-find
-exit
-""")
+    line = input(prompt).strip()
+    if not line:
+        continue
 
-    elif cmd == "system":
-        info()
+    parts = line.split(maxsplit=1)
+    cmd = parts[0].lower()
+    arg = parts[1] if len(parts) > 1 else ""
 
-    elif cmd == "memory":
-        memory()
-
-    elif cmd == "disk":
-        disk()
-
-    elif cmd == "top":
-        top_memory()
-
-    elif cmd == "geany":
-        geany()
-
-    elif cmd == "firefox-esr":
-        firefox()
-
-    elif cmd == "terminal":
-        terminal()
-
-    elif cmd == "find":
-        filename = input("Filename: ")
-        find_file(filename)
-
-    elif cmd == "exit":
-        print("Goodbye!")
+    if cmd == "exit":
+        print(GREEN + "Goodbye!" + RESET)
         break
 
+    elif cmd == "help":
+        print("\nAvailable commands:\n")
+        for c in sorted(commands):
+            print(" ", c)
+        print(" exit")
+
+    elif cmd == "find":
+        if arg:
+            find_file(arg)
+        else:
+            filename = input("Filename: ")
+            find_file(filename)
+
+    elif cmd in commands:
+        commands[cmd]()
+
     else:
-        print("Unknown command. Type 'help'.")
+
+        print(RED + "Unknown command. Type 'help'." + RESET)

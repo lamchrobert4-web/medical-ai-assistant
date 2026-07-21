@@ -16,9 +16,24 @@ def memory():
     os.system("free -h")
 
 
-# ~ def top_memory():
-# ~ print("\n===== TOP MEMORY PROCESSES =====")
-# ~ os.system("ps aux --sort=-%mem | head -10")
+# def top_memory():
+# print("\n===== TOP MEMORY PROCESSES =====")
+# os.system("ps aux --sort=-%mem | head -10")
+
+
+def status():
+    print("=" * 40)
+    print("SYSTEM STATUS")
+    print("=" * 40)
+
+    print("\nMemory:")
+    os.system("free -h")
+
+    print("\nDisk:")
+    os.system("df -h /")
+
+    print("\nUptime:")
+    os.system("uptime")
 
 
 def top_memory():
@@ -54,6 +69,6 @@ def pwd():
 
 
 def ls():
-    print()
+    print("\nL==ist Current directory:==")
     for item in sorted(os.listdir(".")):
         print(item)
