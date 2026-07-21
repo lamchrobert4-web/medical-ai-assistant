@@ -1,0 +1,33 @@
+Version 1.1
+
+Add commands to show:
+
+💾 Memory usage
+💽 Disk usage
+⚙️ CPU information
+🌡️ System uptime
+Version 1.2
+
+Add the ability to:
+
+📂 Search files
+📁 List directories
+🗑️ Delete files (with confirmation)
+📋 Copy and move files
+Version 1.3
+
+Open applications by typing commands:
+
+assistant> geany
+assistant> terminal
+assistant> firefox
+assistant> falkon
+Version 2.0
+
+Accept natural language:
+
+assistant> show memory
+assistant> find report.pdf
+assistant> open geany
+assistant> disk usage
+assistant> exit
