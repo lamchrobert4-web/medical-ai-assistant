@@ -40,7 +40,7 @@ def top_memory():
     print("\n===== TOP MEMORY PROCESSES =====\n")
 
     subprocess.run(
-        "ps -eo pid,%mem,%cpu,comm --sort=-%mem | head -10",
+        "ps -eo pid,%mem,%cpu,comm --sort=-%mem | head -15",
         shell=True,
     )
 
@@ -71,4 +71,10 @@ def pwd():
 def ls():
     print("\nL==ist Current directory:==")
     for item in sorted(os.listdir(".")):
+        print(item)
+
+
+def git():
+    print("\nL==status git-hub:==")
+    for item in sorted(os.git(".")):
         print(item)

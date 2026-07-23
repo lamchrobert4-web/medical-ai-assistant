@@ -12,6 +12,6 @@ COMMAND = "hello"
 DESCRIPTION = "Say hello to the user"
 VERSION = "1.0"
 
-def run():
+def run(args=None):
     import getpass
     print(f"Hello {getpass.getuser()}!")

@@ -8,16 +8,22 @@ def load_plugins(register):
     plugin_dir = "plugins"
 
     for file in os.listdir(plugin_dir):
+
         if file.endswith(".py") and file != "__init__.py":
 
             name = file[:-3]
-            module = importlib.import_module(f"plugins.{name}")
 
-            loaded_plugins.append(module)
+            try:
+                module = importlib.import_module(f"plugins.{name}")
 
-            register(module.COMMAND, module.run, module.DESCRIPTION)
+                loaded_plugins.append(module)
 
-            print(f"Loaded plugin: {name}")
+                register(module.COMMAND, module.run, module.DESCRIPTION)
+
+                print(f" ✓ {name}")
+
+            except Exception as e:
+                print(f"Failed to load plugin {name}: {e}")
 
 
 def list_plugins():
@@ -25,4 +31,9 @@ def list_plugins():
     print("-" * 40)
 
     for plugin in loaded_plugins:
-        print(f"{plugin.COMMAND:12} {plugin.VERSION:5} {plugin.DESCRIPTION}")
+        text = f"{plugin.COMMAND:12} " f"{plugin.VERSION:5} " f"{plugin.DESCRIPTION}"
+        print(text)
+
+
+def plugin_count():
+    return len(loaded_plugins)
