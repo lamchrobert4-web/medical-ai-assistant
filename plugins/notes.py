@@ -6,13 +6,30 @@ VERSION = "1.0"
 
 NOTES_FILE = "data/notes.txt"
 
-
 def run(args=None):
-    print("Notes plugin")
-    print("Use:")
-    print(" note add <text>")
-    print(" notes")
-    print(" note clear")
+
+    if not args:
+        show_notes()
+        return
+
+    if args[0] == "add":
+        if len(args) > 1:
+            text = " ".join(args[1:])
+            add_note(text)
+        else:
+            print("Please enter note text.")
+
+    elif args[0] == "clear":
+        clear_notes()
+
+
+    else:
+        print("Unknown notes command.")
+        print("Use:")
+        print(" notes add <text>")
+        print(" notes")
+        print(" notes clear")
+        print(" notes search <text>")
 
 
 def add_note(text):
@@ -37,6 +54,24 @@ def show_notes():
     for i, note in enumerate(notes, 1):
         print(f"{i}. {note.strip()}")
 
+def search_notes(text):
+
+    if not os.path.exists(NOTES_FILE):
+        print("No notes.")
+        return
+
+    with open(NOTES_FILE) as f:
+        notes = f.readlines()
+
+    found = False
+
+    for i, note in enumerate(notes, 1):
+        if text.lower() in note.lower():
+            print(f"{i}. {note.strip()}")
+            found = True
+
+    if not found:
+        print("No matching notes.")
 
 def clear_notes():
 
