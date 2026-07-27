@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+logs/
+.kdev4/
+*.kdev4
