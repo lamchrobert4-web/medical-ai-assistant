@@ -3,3 +3,4 @@ __pycache__/
 logs/
 .kdev4/
 *.kdev4
+venv/
