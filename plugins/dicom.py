@@ -1,11 +1,31 @@
-import json
 import os
+import json
 import pydicom
 from collections import defaultdict
 
 COMMAND = "dicom"
 DESCRIPTION = "Read DICOM study information"
 VERSION = "1.0"
+
+
+INDEX_FILE = "data/dicom_index.json"
+
+
+
+def save_index(studies):
+
+    os.makedirs("data", exist_ok=True)
+
+    with open(INDEX_FILE, "w") as f:
+        json.dump(
+            studies,
+            f,
+            indent=4
+        )
+
+    print("DICOM index saved:", INDEX_FILE)
+
+
 DEFAULT_NHS = os.path.expanduser(
     "~/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED")
     
@@ -122,7 +142,7 @@ def scan_summary(folder):
 
     checked = 0
     dicom_count = 0
-
+    save_index(studies)
     print()
     print("DICOM Summary")
     print("=" * 40)
@@ -153,12 +173,7 @@ def scan_summary(folder):
                     "unknown"
                 )
 
-                key = (
-                    date,
-                    modality,
-                    body,
-                    description
-                )
+                key = f"{date}|{modality}|{body}|{description}"
 
                 studies[key] += 1
 
@@ -181,3 +196,16 @@ def scan_summary(folder):
         print("Description:", study[3])
         print("Images:", number)
         print()
+
+def save_index(studies):
+
+    os.makedirs("data", exist_ok=True)
+
+    with open("data/dicom_index.json", "w") as f:
+        json.dump(
+            studies,
+            f,
+            indent=4
+        )
+
+    print("DICOM index saved.")

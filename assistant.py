@@ -6,11 +6,11 @@ from apps import firefox, geany, terminal
 from commands import execute, help, register
 from logger import history, log
 from plugin_loader import list_plugins, load_plugins, plugin_count
-from system import cpu, disk, git, info, memory, pwd, status, top_memory, uptime
+from system import cpu, disk, git, info, ls, memory, pwd, status, top_memory, uptime
 from utils import clear, date
 from version import show_version
 
-VERSION = "3.1"
+VERSION = "3.2"
 
 
 print("=" * 40)
@@ -28,6 +28,7 @@ RESET = "\033[0m"
 register("version", show_version, "Show assistant version")
 register("memory", memory, "Show RAM usage")
 register("disk", disk, "Show disk usage")
+register("ls", ls, "List directory")
 register("pwd", pwd, "Print work directory")
 register("cpu", cpu, "Show CPU information")
 register("geany", geany, "Open Geany editor")
@@ -41,7 +42,7 @@ register("terminal", terminal, "System Terminal")
 register("date", date, "Show current date and time")
 register("history", history, "Show command history")
 register("clear", clear, "Clear the screen")
-register("git", git, "git-hub")
+# ~ register("eclipse", eclipse, "Show solar eclipses")
 
 
 def banner():
@@ -72,20 +73,22 @@ print("Type help or exit")
 while True:
 
     cmd = input(f"{BLUE}assistant>{RESET} ").strip().lower()
-    parts = cmd.split()
 
-    if not parts:
+    if not cmd:
         continue
-
-    command = parts[0]
-    args = parts[1:]
 
     log(cmd)
 
-    if cmd == "exit":
+    parts = cmd.split()
+    command = parts[0]
+    args = parts[1:]
+
+    # ~ print(f"DEBUG cmd='{cmd}', command='{command}', args={args}")
+
+    if command == "exit":
         break
 
-    elif cmd == "help":
+    elif command == "help":
         help()
 
     else:
