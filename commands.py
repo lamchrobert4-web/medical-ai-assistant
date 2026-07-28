@@ -77,6 +77,6 @@ def help():
             print(f"{cmd:12} " f"{commands[cmd]['description']}")
 
 
-def run():
+def run(args=None):
     os.system("python3 --version")
     os.system("pip3 --version")
