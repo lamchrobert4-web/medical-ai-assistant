@@ -1,0 +1,18 @@
+[
+    {
+        "date": "2026-08-12",
+        "type": "Solar Eclipse",
+        "location": "Slough",
+        "start": "18:17",
+        "maximum": "19:13",
+        "end": "20:06"
+    },
+    {
+        "date": "2027-08-02",
+        "type": "Solar Eclipse",
+        "location": "Slough",
+        "start": "unknown",
+        "maximum": "unknown",
+        "end": "unknown"
+    }
+]
