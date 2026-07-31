@@ -69,10 +69,9 @@ banner()
 print("Debian Assistant")
 print("Type help or exit")
 
-
 while True:
 
-    cmd = input(f"{BLUE}assistant>{RESET} ").strip().lower()
+    cmd = input(f"{BLUE}assistant>{RESET} ").strip()
 
     if not cmd:
         continue
@@ -80,10 +79,8 @@ while True:
     log(cmd)
 
     parts = cmd.split()
-    command = parts[0]
+    command = parts[0].lower()
     args = parts[1:]
-
-    # ~ print(f"DEBUG cmd='{cmd}', command='{command}', args={args}")
 
     if command == "exit":
         break

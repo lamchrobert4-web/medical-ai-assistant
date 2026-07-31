@@ -1,0 +1,77 @@
+assistant/
+│
+├── ai_server.py
+├── viewer.py
+│
+├── models/
+│   ├── fracture.py
+│   ├── clavicle.py
+│   ├── humerus.py
+│   ├── ribs.py
+│   ├── scapula.py
+│   └── compare.py
+│
+├── registration/
+│   ├── rigid.py
+│   ├── affine.py
+│   └── deformable.py
+│
+├── segmentation/
+│   ├── bones.py
+│   ├── lungs.py
+│   └── soft_tissue.py
+│
+├── reports/
+│
+├── database/
+│
+└── utils/
+I developed a general framework for longitudinal CT analysis.
+My own imaging history was used as one validation datase
+
+Patient CT Study 1
+        │
+        ▼
+DICOM Import
+        │
+        ▼
+Preprocessing
+        │
+        ▼
+Registration
+        │
+        ▼
+Segmentation
+        │
+        ▼
+AI Analysis
+        │
+        ▼
+Comparison
+        │
+        ▼
+Structured Report
+
+
+
+Study
+ ├── Original CT
+ ├── Preprocessed CT
+ ├── Registered CT
+ ├── Humerus mask
+ ├── Clavicle mask
+ ├── Difference map
+ └── Final report
+
+
+ output/
+└── compare_2022_2024/
+    ├── report.json
+    ├── report.txt
+    ├── overview.png
+    ├── slice_084_old.png
+    ├── slice_084_new.png
+    ├── slice_084_diff.png
+    ├── slice_132_old.png
+    ├── slice_132_new.png
+    └── slice_132_diff.png

@@ -1,0 +1,30 @@
+{
+    "path": "/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/5/Images",
+    "files": 1,
+    "patient": {
+        "name": "LAMCH^ROBERT^KONRAD^MR.",
+        "id": "11495169",
+        "birth_date": "19690601",
+        "sex": "M"
+    },
+    "study": {
+        "date": "20240210",
+        "time": "084147",
+        "description": "CT CLAVICLE RT",
+        "accession": "FHFT01305351"
+    },
+    "series": {
+        "description": "Clavicle",
+        "number": "2"
+    },
+    "scanner": {
+        "manufacturer": "GE MEDICAL SYSTEMS",
+        "model": "Revolution CT",
+        "software": "revo_ct_22bc.50"
+    },
+    "people": {
+        "referring": "PANDIT^ADAM",
+        "operator": "",
+        "performing": ""
+    }
+}

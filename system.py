@@ -3,7 +3,7 @@ import platform
 import subprocess
 
 
-def info():
+def info(args=None):
     print("\n===== SYSTEM =====")
     print("OS       :", platform.system())
     print("Release  :", platform.release())
@@ -11,7 +11,7 @@ def info():
     print("Python   :", platform.python_version())
 
 
-def memory():
+def memory(args=None):
     print("\n===== MEMORY =====")
     os.system("free -h")
 
@@ -21,7 +21,7 @@ def memory():
 # os.system("ps aux --sort=-%mem | head -10")
 
 
-def status():
+def status(args=None):
     print("=" * 40)
     print("SYSTEM STATUS")
     print("=" * 40)
@@ -36,7 +36,7 @@ def status():
     os.system("uptime")
 
 
-def top_memory():
+def top_memory(args=None):
     print("\n===== TOP MEMORY PROCESSES =====\n")
 
     subprocess.run(
@@ -48,33 +48,33 @@ def top_memory():
     input()
 
 
-def disk():
+def disk(args=None):
     print("\n===== DISK =====")
     os.system("df -h")
 
 
-def cpu():
+def cpu(args=None):
     print("\n===== CPU =====")
     os.system("lscpu")
 
 
-def uptime():
+def uptime(args=None):
     print("\n===== UPTIME =====")
     os.system("uptime")
 
 
-def pwd():
+def pwd(args=None):
     print("\nCurrent directory:")
     print(os.getcwd())
 
 
-def ls():
-    print("\nL==ist Current directory:==")
+def ls(args=None):
+    print("\n==List Current directory:==")
     for item in sorted(os.listdir(".")):
         print(item)
 
 
-def git():
+def git(args=None):
     print("\nL==status git-hub:==")
     for item in sorted(os.git(".")):
         print(item)

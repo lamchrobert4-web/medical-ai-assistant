@@ -1,0 +1,43 @@
+{
+    "model": "trauma_report",
+    "version": "0.1",
+    "created": "2026-07-31T18:57:22.798415",
+    "patient_id": "11495169",
+    "clinical_context": [
+        {
+            "region": "right clavicle",
+            "status": "post surgical chronic injury",
+            "priority": "critical"
+        },
+        {
+            "region": "right ribs",
+            "status": "current fracture",
+            "priority": "critical"
+        },
+        {
+            "region": "chest wall",
+            "status": "current trauma",
+            "priority": "critical"
+        },
+        {
+            "region": "shoulder girdle",
+            "status": "long term follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "scapula",
+            "status": "follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "humerus",
+            "status": "follow-up",
+            "priority": "medium"
+        }
+    ],
+    "analysis": {
+        "study": 1,
+        "description": "CT CLAVICLE RT",
+        "finding": "No obvious acute fracture detected."
+    }
+}

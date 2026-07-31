@@ -1,0 +1,33 @@
+AI TRAUMA ANALYSIS REPORT
+========================================
+
+Study: 4
+Body: SHOULDER
+Description: Catalog 4
+
+FINDINGS
+----------------------------------------
+
+FRACTURE
+Finding: No obvious fracture pattern detected.
+Confidence: 0.041
+Suspicious slice: 75
+
+HUMERUS
+Finding: No obvious humerus fracture pattern detected.
+Confidence: 0.093
+Suspicious slices: [217, 218, 216, 219, 215]
+
+RIBS
+Finding: No obvious rib fracture pattern detected.
+Confidence: 0.018
+Suspicious slices: [249, 246, 250, 247, 251]
+
+SCAPULA
+Finding: Scapula screening completed.
+Confidence: 0.025
+Suspicious slices: [298, 320, 321, 299, 311]
+
+TECHNICAL
+----------------------------------------
+Volume shape: [804, 512, 512]

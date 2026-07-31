@@ -5,10 +5,12 @@ DESCRIPTION = "Current weather"
 VERSION = "1.0"
 
 def run(args=None):
-    city = input("City: ").strip()
+    if args:
+        city = " ".join(args)
+    else:
+        city = "Slough"
 
-    if not city:
-        city = "London"
+    print(f"Weather for {city}")
 
     try:
         url = f"https://wttr.in/{city}?format=3"

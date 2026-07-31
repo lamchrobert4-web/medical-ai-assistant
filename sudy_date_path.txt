@@ -1,0 +1,86 @@
+
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/5/Images"
+
+StudyDate: 20240210
+SeriesDate: 20240210
+AcquisitionDate: 20240210
+StudyDescription: CT CLAVICLE RT
+SeriesDescription: Clavicle
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/5/Images"
+
+
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/1/Images"
+
+
+StudyDate: 20170930
+SeriesDate: 20170930
+AcquisitionDate: 20170930
+StudyDescription: CT Abdomen and Pelvis with Contrast
+SeriesDescription: CT Thick Axials 2.5mm
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/2/Images"
+
+
+StudyDate: 20201021
+SeriesDate: 20201021
+AcquisitionDate: 20201021
+StudyDescription: CT Head
+SeriesDescription: 1mm sagittal face
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/3/Images"
+
+
+StudyDate: 20220115
+SeriesDate: 20220115
+AcquisitionDate: 20220115
+StudyDescription: CT Neck/Thorax/Abdo/Pelvis With Contrast
+SeriesDescription: 1MM Sagittal
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/4/Images"
+
+f
+StudyDate: 20230330
+SeriesDate: 20230330
+AcquisitionDate: 20230330
+StudyDescription: CT ABDOMEN AND PELVIS WITH CONTRAST
+SeriesDescription: CT Thick Axials 2.5mm
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/5/Images"
+
+
+StudyDate: 20240210
+SeriesDate: 20240210
+AcquisitionDate: 20240210
+StudyDescription: CT CLAVICLE RT
+SeriesDescription: Clavicle
+rob@debian:~$ python3 - <<'PY'
+import pydicom
+import os
+
+path="/home/rob/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED/6/Images"
+
+f
+StudyDate: 20240103
+SeriesDate: 20240103
+AcquisitionDate: 20240103
+StudyDescription: CT HEAD, NECK, THORAX, ABDOMEN AND PELVIS
+SeriesDescription: 1MM Sagittal
+rob@debian:~$ 

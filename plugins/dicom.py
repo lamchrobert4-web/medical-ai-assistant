@@ -1,24 +1,37 @@
 import os
 import json
-import pydicom
 from collections import defaultdict
+import pydicom
+import warnings
+from plugins.dicom_lib.study import (
+    show_study,
+    list_studies
+)
+
+warnings.filterwarnings(
+    "ignore",
+    message="Invalid value for VR UI"
+)
+
+import pydicom
+
 
 COMMAND = "dicom"
 DESCRIPTION = "Read DICOM study information"
 VERSION = "1.0"
-
-
 INDEX_FILE = "data/dicom_index.json"
 
 
 
-def save_index(studies):
+
+
+def save_index(index):
 
     os.makedirs("data", exist_ok=True)
 
     with open(INDEX_FILE, "w") as f:
         json.dump(
-            studies,
+            index,
             f,
             indent=4
         )
@@ -26,136 +39,139 @@ def save_index(studies):
     print("DICOM index saved:", INDEX_FILE)
 
 
-DEFAULT_NHS = os.path.expanduser(
-    "~/Documents/NHS_Records_DPA_26_3578/ARCHUNZIPED")
-    
+def load_index():
+
+    if not os.path.exists(INDEX_FILE):
+        print("No DICOM index found.")
+        return []
+
+    with open(INDEX_FILE) as f:
+        return json.load(f)
+
 
 def run(args=None):
 
     if not args:
-        print("DICOM plugin")
-        print("Use:")
-        print(" dicom info <file>")
-        print(" dicom scan <folder>")
+        help()
         return
 
-    if args[0] == "info":
+    command = args[0]
+
+    if command == "info":
 
         if len(args) < 2:
-            print("Please give DICOM file.")
+            print("Missing file")
             return
 
         show_info(args[1])
 
-    elif args[0] == "scan":
+
+    elif command == "index":
 
         if len(args) < 2:
-            print("Please give folder.")
+            print("Missing folder")
             return
 
-        if args[1] == "nhs":
-            scan_folder(DEFAULT_NHS)
-        else:
-            scan_folder(args[1])
+        build_index(args[1])
 
-    elif args[0] == "summary":
+
+    elif command == "summary":
+
+        summary()
+
+
+    elif command == "studies":
+
+        list_studies()
+
+
+    elif command == "study":
 
         if len(args) < 2:
-            print("Please give folder.")
+            print("Missing study number")
             return
 
-        if args[1] == "nhs":
-            scan_summary(DEFAULT_NHS)
-        else:
-            scan_summary(args[1])
+        show_study(args[1])
+
+
+    elif command == "search":
+
+        if len(args) < 2:
+            print("Usage: dicom search <text>")
+            print("Usage: dicom <text>")
+            return
+
+        search(" ".join(args[1:]))
+        
+        
+    elif command == "series":
+
+        if len(args) < 2:
+            print("Missing study number")
+            return
+
+        series(args[1])
+
+
+    else:
+
+        print("Unknown DICOM command")
+
 
 def show_info(filename):
 
-    if filename.lower().endswith((".exe", ".txt", ".html")):
-        print("Not a DICOM image:", filename)
-        return
-
-    try:
-        ds = pydicom.dcmread(
-            filename,
-            stop_before_pixels=True
-        )
-
-        print()
-        print("DICOM Information")
-        print("-" * 40)
-        print("File:", filename)
-        print("Study date:",
-              getattr(ds, "StudyDate", "unknown"))
-        print("Modality:",
-              getattr(ds, "Modality", "unknown"))
-        print("Body part:",
-              getattr(ds, "BodyPartExamined", "unknown"))
-
-    except Exception as e:
-        print("Cannot read DICOM:", e)
-
-
-def scan_folder(folder):
-
-    count = 0
+    ds = pydicom.dcmread(
+        filename,
+        stop_before_pixels=True,
+        force=True
+    )
 
     print()
-    print("Scanning DICOM files...")
+    print("DICOM Information")
     print("-" * 40)
 
-    for root, dirs, files in os.walk(folder):
+    print("Patient:",
+          getattr(ds, "PatientName", "unknown"))
 
-        for file in files:
+    print("Date:",
+          getattr(ds, "StudyDate", "unknown"))
 
-            if file.lower().endswith((".exe", ".txt", ".html")):
-                continue
+    print("Modality:",
+          getattr(ds, "Modality", "unknown"))
 
-            path = os.path.join(root, file)
-
-            try:
-                ds = pydicom.dcmread(
-                    path,
-                    stop_before_pixels=True,
-                    force=True
-                )
-
-                count += 1
+    print("Body:",
+          getattr(ds, "BodyPartExamined", "unknown"))
 
 
-                print(
-                    getattr(ds, "StudyDate", "unknown"),
-                    getattr(ds, "Modality", ""),
-                    getattr(ds, "BodyPartExamined", ""),
-                    getattr(ds, "StudyDescription", "")
-                )
 
-            except Exception:
-                continue
+def build_index(folder):
 
+    print()
+    print("INDEX PATH:", folder)
+    print("EXISTS:", os.path.exists(folder))
+
+    print()
+    print("Building DICOM index...")
     print("-" * 40)
-    print("DICOM files found:", count)
 
-def scan_summary(folder):
-
-    studies = defaultdict(int)
+    studies = {}
 
     checked = 0
     dicom_count = 0
-    save_index(studies)
-    print()
-    print("DICOM Summary")
-    print("=" * 40)
+
 
     for root, dirs, files in os.walk(folder):
 
         for file in files:
-
             checked += 1
+
+            if file.upper() == "DICOMDIR":
+                continue
 
             path = os.path.join(root, file)
 
             try:
+
                 ds = pydicom.dcmread(
                     path,
                     stop_before_pixels=True,
@@ -164,48 +180,313 @@ def scan_summary(folder):
 
                 dicom_count += 1
 
-                date = getattr(ds, "StudyDate", "unknown")
-                modality = getattr(ds, "Modality", "unknown")
-                body = getattr(ds, "BodyPartExamined", "unknown")
+                date = getattr(
+                    ds,
+                    "StudyDate",
+                    "unknown"
+                )
+
+                modality = getattr(
+                    ds,
+                    "Modality",
+                    "unknown"
+                )
+
+                body = getattr(
+                    ds,
+                    "BodyPartExamined",
+                    "unknown"
+                )
+
                 description = getattr(
                     ds,
                     "StudyDescription",
                     "unknown"
                 )
 
-                key = f"{date}|{modality}|{body}|{description}"
 
-                studies[key] += 1
+                study_uid = getattr(
+                ds,
+                "StudyInstanceUID",
+                None
+                )
+
+                if not study_uid:
+                    continue
+
+                key = study_uid
+
+
+                if key not in studies:
+
+                    studies[key] = {
+                    "date": date,
+                    "modality": modality,
+                    "body": body,
+                    "description": description,
+                    "images": 0,
+                    "path": root,
+                    "series": {}
+                    }
+
+                studies[key]["images"] += 1
+
+                series_uid = getattr(
+                    ds,
+                    "SeriesInstanceUID",
+                    None
+                )
+
+                if series_uid:
+
+                    if series_uid not in studies[key]["series"]:
+
+                        studies[key]["series"][series_uid] = {
+                            "number": getattr(
+                                ds,
+                                "SeriesNumber",
+                                "unknown"
+                            ),
+                            "description": getattr(
+                                ds,
+                                "SeriesDescription",
+                                "unknown"
+                            ),
+                            "images": 0
+                        }
+
+                    studies[key]["series"][series_uid]["images"] += 1
+
 
             except Exception:
+
                 continue
+ 
+    index = []
 
 
-    print("Files checked:", checked)
-    print("DICOM files:", dicom_count)
+    for key, data in studies.items():
+
+        date = data["date"]
+        modality = data["modality"]
+        body = data["body"]
+        description = data["description"]
+
+
+        index.append({
+
+            "id": len(index) + 1,
+
+            "date": date,
+
+            "modality": modality,
+
+            "body": body,
+
+            "description": description,
+
+            "images": data["images"],
+            
+            "path": data["path"],
+            
+            "series": list(data["series"].values())
+
+        })
+
+
+    save_index(index)
+
 
     print()
-    print("Studies")
-    print("-" * 40)
+    print("Files checked:", checked)
+    print("DICOM files:", dicom_count)
+    print("Studies:", len(index))
 
-    for study, number in studies.items():
 
-        print("Date:", study[0])
-        print("Modality:", study[1])
-        print("Body:", study[2])
-        print("Description:", study[3])
-        print("Images:", number)
-        print()
 
-def save_index(studies):
+def summary():
 
-    os.makedirs("data", exist_ok=True)
+    index = load_index()
 
-    with open("data/dicom_index.json", "w") as f:
-        json.dump(
-            studies,
-            f,
-            indent=4
+    if not index:
+        return
+
+
+    images = sum(
+        x["images"]
+        for x in index
+    )
+
+
+    print()
+    print("DICOM Archive Summary")
+    print("=" * 40)
+
+    print("Studies:", len(index))
+    print("Images :", images)
+
+
+
+def studies():
+
+    index = load_index()
+
+    if not index:
+        return
+
+
+    print()
+    print("DICOM Studies")
+    print("-" * 70)
+
+    print(
+        f"{'ID':4} {'DATE':12} {'MOD':6} {'BODY':15} {'IMAGES':8}"
+    )
+
+
+    for s in index:
+
+        print(
+            f"{s['id']:4} "
+            f"{s['date']:12} "
+            f"{s['modality']:6} "
+            f"{s['body']:15} "
+            f"{s['images']:8}"
         )
 
-    print("DICOM index saved.")
+
+
+def study(number):
+
+    index = load_index()
+
+    try:
+
+        number = int(number)
+
+    except:
+
+        print("Invalid study number")
+        return
+
+
+    for s in index:
+
+        if s["id"] == number:
+
+            print()
+            print("Study", number)
+            print("=" * 40)
+
+            print("Date:", s["date"])
+            print("Modality:", s["modality"])
+            print("Body:", s["body"])
+            print("Description:",
+                  s["description"])
+
+            print("Images:",
+                  s["images"])
+
+            print("Path:",
+                  s["path"])
+
+            return
+
+
+    print("Study not found")
+
+
+
+def search(text):
+
+    index = load_index()
+
+    text = text.lower()
+
+
+    print()
+    print("Search results")
+    print("-" * 40)
+
+
+    for s in index:
+
+        data = (
+            s["description"]
+            + " "
+            + s["body"]
+            + " "
+            + s["modality"]
+        ).lower()
+
+
+        if text in data:
+
+            print(
+                s["id"],
+                s["date"],
+                s["modality"],
+                s["body"],
+                s["images"]
+            )
+
+
+
+def help():
+
+    print(
+"""
+DICOM plugin
+
+Use:
+
+ dicom info <file>
+ dicom index <folder>
+ dicom summary
+ dicom studies
+ dicom study <number>
+ dicom search <text>
+"""
+    )
+
+def series(number):
+
+    index = load_index()
+
+    if not index:
+        return
+
+    try:
+        study = index[int(number)-1]
+
+    except:
+        print("Study not found")
+        return
+
+
+    print()
+    print("DICOM Series")
+    print("=" * 40)
+
+    print(
+        "Study:",
+        study["date"],
+        study["description"]
+    )
+
+    print()
+
+    print(
+        f"{'NO':<5} {'DESCRIPTION':<35} IMAGES"
+    )
+
+    print("-" * 55)
+
+
+    for s in study.get("series", {}).values():
+
+        print(
+            f"{s['number']:<5} "
+            f"{s['description']:<35} "
+            f"{s['images']}"
+        )

@@ -1,0 +1,30 @@
+{
+    "patient_id": "11495169",
+
+    "events": [
+        {
+            "date": "2014-04-26",
+            "type": "trauma",
+            "description": "First accident"
+        },
+        {
+            "date": "2014-06-25",
+            "type": "surgery",
+            "description": "First surgery after accident"
+        },
+        {
+            "date": "2015-06-26",
+            "type": "surgery",
+            "description": "Second surgery, collarbone injury treatment"
+        }
+    ],
+
+    "injury_regions": [
+        "right clavicle",
+        "right ribs",
+        "shoulder girdle",
+        "scapula",
+        "humerus",
+        "chest wall"
+    ]
+}

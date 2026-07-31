@@ -1,0 +1,41 @@
+{
+    "patient_id": "11495169",
+
+    "injuries": [
+        {
+            "region": "right clavicle",
+            "status": "post surgical chronic injury",
+            "priority": "critical",
+            "history": [
+                "2014 accident",
+                "2014 surgery",
+                "2015 surgery"
+            ]
+        },
+        {
+            "region": "right ribs",
+            "status": "current fracture",
+            "priority": "critical"
+        },
+        {
+            "region": "chest wall",
+            "status": "current trauma",
+            "priority": "critical"
+        },
+        {
+            "region": "shoulder girdle",
+            "status": "long term follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "scapula",
+            "status": "follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "humerus",
+            "status": "follow-up",
+            "priority": "medium"
+        }
+    ]
+}

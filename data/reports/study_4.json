@@ -1,0 +1,191 @@
+{
+    "model": "trauma_report",
+    "version": "0.1",
+    "created": "2026-07-31T23:51:16.811057",
+    "patient_id": "11495169",
+    "clinical_context": [
+        {
+            "region": "right clavicle",
+            "status": "post surgical chronic injury",
+            "priority": "critical"
+        },
+        {
+            "region": "right ribs",
+            "status": "current fracture",
+            "priority": "critical"
+        },
+        {
+            "region": "chest wall",
+            "status": "current trauma",
+            "priority": "critical"
+        },
+        {
+            "region": "shoulder girdle",
+            "status": "long term follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "scapula",
+            "status": "follow-up",
+            "priority": "high"
+        },
+        {
+            "region": "humerus",
+            "status": "follow-up",
+            "priority": "medium"
+        }
+    ],
+    "analysis": {
+        "status": "completed",
+        "version": "1.0",
+        "study": 4,
+        "body": "SHOULDER",
+        "description": "Catalog 4",
+        "volume_shape": [
+            804,
+            512,
+            512
+        ],
+        "models": {
+            "fracture": {
+                "status": "completed",
+                "model": "fracture",
+                "version": "0.5",
+                "study": 4,
+                "modality": "CT",
+                "body": "SHOULDER",
+                "description": "Catalog 4",
+                "volume_shape": [
+                    804,
+                    512,
+                    512
+                ],
+                "number_of_slices": 804,
+                "image_size": "512 x 512",
+                "bone_percentage": 0.4617583858433054,
+                "suspicious_slice": 75,
+                "maximum_slice_change": 0.004058837890625,
+                "confidence": 0.041,
+                "finding": "No obvious fracture pattern detected."
+            },
+            "humerus": {
+                "status": "completed",
+                "model": "humerus",
+                "version": "0.1",
+                "body": "SHOULDER",
+                "description": "Catalog 4",
+                "volume_shape": [
+                    353,
+                    512,
+                    512
+                ],
+                "bone_percentage": 0.002478321280763102,
+                "suspicious_slices": [
+                    {
+                        "slice": 217,
+                        "score": 0.0023
+                    },
+                    {
+                        "slice": 218,
+                        "score": 0.0023
+                    },
+                    {
+                        "slice": 216,
+                        "score": 0.0023
+                    },
+                    {
+                        "slice": 219,
+                        "score": 0.0023
+                    },
+                    {
+                        "slice": 215,
+                        "score": 0.0022
+                    }
+                ],
+                "confidence": 0.093,
+                "finding": "No obvious humerus fracture pattern detected."
+            },
+            "ribs": {
+                "status": "completed",
+                "model": "ribs",
+                "version": "0.1",
+                "body": "SHOULDER",
+                "description": "Catalog 4",
+                "volume_shape": [
+                    321,
+                    512,
+                    512
+                ],
+                "bone_percentage": 0.5073618309520115,
+                "suspicious_slices": [
+                    {
+                        "slice": 249,
+                        "score": 0.0035
+                    },
+                    {
+                        "slice": 246,
+                        "score": 0.0034
+                    },
+                    {
+                        "slice": 250,
+                        "score": 0.0034
+                    },
+                    {
+                        "slice": 247,
+                        "score": 0.0034
+                    },
+                    {
+                        "slice": 251,
+                        "score": 0.0033
+                    }
+                ],
+                "confidence": 0.018,
+                "finding": "No obvious rib fracture pattern detected."
+            },
+            "scapula": {
+                "status": "completed",
+                "model": "scapula",
+                "version": "0.1",
+                "body": "SHOULDER",
+                "description": "Catalog 4",
+                "volume_shape": [
+                    354,
+                    512,
+                    512
+                ],
+                "bone_percentage": 0.4951587720105877,
+                "suspicious_slices": [
+                    {
+                        "slice": 298,
+                        "score": 0.0049
+                    },
+                    {
+                        "slice": 320,
+                        "score": 0.0046
+                    },
+                    {
+                        "slice": 321,
+                        "score": 0.0045
+                    },
+                    {
+                        "slice": 299,
+                        "score": 0.0044
+                    },
+                    {
+                        "slice": 311,
+                        "score": 0.0043
+                    }
+                ],
+                "confidence": 0.025,
+                "finding": "Scapula screening completed."
+            }
+        },
+        "clinical_context": {
+            "region": "unknown",
+            "priority": "low",
+            "status": "not linked",
+            "models": []
+        },
+        "report": "AI TRAUMA ANALYSIS REPORT\n========================================\n\nStudy: 4\nBody: SHOULDER\nDescription: Catalog 4\n\nFINDINGS\n----------------------------------------\n\nFRACTURE\nFinding: No obvious fracture pattern detected.\nConfidence: 0.041\nSuspicious slice: 75\n\nHUMERUS\nFinding: No obvious humerus fracture pattern detected.\nConfidence: 0.093\nSuspicious slices: [217, 218, 216, 219, 215]\n\nRIBS\nFinding: No obvious rib fracture pattern detected.\nConfidence: 0.018\nSuspicious slices: [249, 246, 250, 247, 251]\n\nSCAPULA\nFinding: Scapula screening completed.\nConfidence: 0.025\nSuspicious slices: [298, 320, 321, 299, 311]\n\nTECHNICAL\n----------------------------------------\nVolume shape: [804, 512, 512]"
+    }
+}

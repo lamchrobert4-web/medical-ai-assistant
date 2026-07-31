@@ -1,6 +1,6 @@
 COLOR = True
 LOGGING = True
 USER = "Robert"
-EDITOR = "geany"
 DEFAULT_CITY = "Slough"
+EDITOR = "geany"
 COLOR = True

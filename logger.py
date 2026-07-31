@@ -9,9 +9,14 @@ def log(command):
         f.write(f"{now}  {command}\n")
 
 
-def history():
-    try:
-        with open(LOGFILE, "r") as f:
-            print(f.read())
-    except FileNotFoundError:
-        print("No history yet.")
+def history(args=None):
+
+    with open("logs/history.log") as f:
+        lines = f.readlines()
+
+    if args:
+        if args[0].isdigit():
+            lines = lines[-int(args[0]) :]
+
+    for line in lines:
+        print(line.rstrip())

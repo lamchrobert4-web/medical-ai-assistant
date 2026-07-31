@@ -26,7 +26,7 @@ def load_plugins(register):
                 print(f"Failed to load plugin {name}: {e}")
 
 
-def list_plugins():
+def list_plugins(args=None):
     print("\nInstalled plugins")
     print("-" * 40)
 

@@ -1,0 +1,60 @@
+{
+    "model": "fracture_v2",
+    "finding": "Possible cortical disruption detected",
+    "confidence": 0.56,
+    "bone_voxels": 1901012,
+    "peak_slice": 221,
+    "peak_score": 112,
+    "top_slices": [
+        {
+            "slice": 221,
+            "score": 112,
+            "points": 112
+        },
+        {
+            "slice": 217,
+            "score": 108,
+            "points": 108
+        },
+        {
+            "slice": 209,
+            "score": 107,
+            "points": 107
+        },
+        {
+            "slice": 226,
+            "score": 106,
+            "points": 106
+        },
+        {
+            "slice": 216,
+            "score": 104,
+            "points": 104
+        },
+        {
+            "slice": 207,
+            "score": 103,
+            "points": 103
+        },
+        {
+            "slice": 213,
+            "score": 103,
+            "points": 103
+        },
+        {
+            "slice": 204,
+            "score": 101,
+            "points": 101
+        },
+        {
+            "slice": 219,
+            "score": 100,
+            "points": 100
+        },
+        {
+            "slice": 212,
+            "score": 99,
+            "points": 99
+        }
+    ]
+}
