@@ -1,0 +1,33 @@
+DICOM
+    │
+    ▼
+Image AI Models
+ ├─ Fracture
+ ├─ Ribs
+ ├─ Scapula
+ ├─ Humerus
+ ├─ Hardware (future)
+ └─ Anatomy (future)
+        │
+        ▼
+Clinical Context
+ ├─ Previous injuries
+ ├─ Operations
+ ├─ Implants
+ ├─ Previous reports
+ └─ Follow-up reason
+        │
+        ▼
+Consistency Engine
+ ├─ Expected hardware?
+ ├─ Wrong body part?
+ ├─ Missing anatomy?
+ ├─ Previous fracture healed?
+ ├─ Plate but no plate seen?
+ ├─ Bone graft expected?
+ ├─ Clavicle length abnormal?
+ ├─ Models disagree?
+ └─ Recommend manual review?
+        │
+        ▼
+Human Report

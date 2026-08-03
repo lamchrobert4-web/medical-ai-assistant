@@ -2,6 +2,21 @@
 
 A lightweight modular assistant written in Python for Debian Linux.
 
+
+# Medical AI Assistant
+
+AI-assisted trauma CT analysis framework.
+
+## Features
+
+- Fracture detection
+- Humerus model
+- Rib model
+- Scapula model
+- Consistency checker
+- JSON report generation
+- Human-readable report generation
+
 ## Features
 
 - Plugin system
@@ -60,3 +75,5 @@ Current version: **3.1**
 
 This project was designed and developed by Robert,
 with technical assistance from ChatGPT.
+
+
