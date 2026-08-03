@@ -1,16 +1,21 @@
 from flask import Flask, request, jsonify
 import os
-
+import json
+from models.report import load_patient_context
 from models.volume import load_volume
 from models.preprocess import preprocess
 from models.registry import load_models
 from models import localisation
 from models.report_formatter import create_human_report
-from models.report import save_report
 from models import injury_context
+from models.report import save_report, load_patient_context
+from models import consistency
+from models import dicom_router
+from reports.json_report import build_json_report
+from reports.text_report import build_text_report
+from reports.save_report import save_json_report, save_text_report
 
 app = Flask(__name__)
-
 
 # --------------------------------------------------
 # Load AI plugins
@@ -51,6 +56,7 @@ def status():
     })
 
 
+
 # --------------------------------------------------
 # Analyse endpoint
 # --------------------------------------------------
@@ -84,6 +90,7 @@ def analyse():
             "status": "error",
             "message": "Missing DICOM path"
         }), 400
+
 
     if not os.path.exists(path):
 
@@ -127,6 +134,8 @@ def analyse():
     }
 
     results = {}
+    
+    
 
     # --------------------------------------------------
     # Full volume fracture model
@@ -143,6 +152,8 @@ def analyse():
             "metadata": metadata
 
         })
+
+
 
     # --------------------------------------------------
     # Anatomical localisation
@@ -165,6 +176,8 @@ def analyse():
     print("Scapula volume:", scapula_volume.shape)
     print("Humerus volume:", humerus_volume.shape)
 
+
+
     # --------------------------------------------------
     # Humerus model
     # --------------------------------------------------
@@ -180,6 +193,8 @@ def analyse():
 
         })
 
+
+
     # --------------------------------------------------
     # Rib model
     # --------------------------------------------------
@@ -194,6 +209,8 @@ def analyse():
             "metadata": metadata
 
         })
+
+
 
     # --------------------------------------------------
     # Scapula model
@@ -212,43 +229,48 @@ def analyse():
 
     print()
 
+    # --------------------------------------------------
+    # Consistency checker
+    # --------------------------------------------------
 
+    print("Running consistency checker...")
+
+    results["consistency"] = consistency.analyse({
+    "metadata": metadata,
+    "results": results
+    })
+    
     print()
     print("Analysis complete")
-
-    response = {
-        "status": "completed",
-        "version": "1.0",
-        "study": study,
-        "study_date": study_info.get("date"),
-        "modality": study_info.get("modality"),
-        "body": body,
-        "description": description,
-        "images": study_info.get("images"),
-        "volume_shape": list(volume.shape),
-        "models": results
-        }
-
-    # Add previous injury/history
     context = injury_context.analyse(description)
-
-    response["clinical_context"] = context
-
+    response = build_json_report(
+    study=study,
+    metadata={
+        "study_date": data.get("study_date"),
+        "modality": modality,
+        "body": body,
+        "description": description
+        },
+        volume=volume,
+        results=results,
+        context=context
+    )
+        
     # Generate human readable report
-    report = create_human_report(response)
-
+    report = build_text_report(response)
     response["report"] = report
 
     # Save JSON report
-    save_report(response)
+    # Generate human readable report
+    report = build_text_report(response)
+    response["report"] = report
 
-    # Save human readable text report
-    with open(f"data/reports/study_{study}.txt", "w") as f:
-        f.write(report)
+    json_file = save_json_report(response)
 
-    response["saved_report"] = f"data/reports/study_{study}.json"
-    response["saved_text"] = f"data/reports/study_{study}.txt"
+    text_file = save_text_report(response)
 
+    response["saved_report"] = json_file
+    response["saved_text"] = text_file
     return jsonify(response)
 
 
@@ -273,6 +295,7 @@ def report():
         "report": text
     })
     
+   
     
 # --------------------------------------------------
 # Saved report endpoint
@@ -319,6 +342,8 @@ def analyse_batch():
 
     results = {}
 
+    index = json.load(open("data/dicom_index.json"))
+
     for catalog in catalogs:
 
         path = os.path.join(
@@ -334,52 +359,89 @@ def analyse_batch():
         print("=" * 40)
 
 
-        if not os.path.exists(path):
+        study_info = next(
+            (x for x in index if x["id"] == catalog),
+            None
+        )
 
+        if not study_info:
             results[str(catalog)] = {
                 "status": "error",
-                "message": "Images folder missing",
-                "path": path
+                "message": "Study not found in index"
             }
-
             continue
+
+
+        route = dicom_router.route(study_info)
+
+        if route["pipeline"] != "trauma_ct":
+
+            results[str(catalog)] = {
+                "status": "skipped",
+                "routing": route
+            }
+            continue
+
+
+        # continue with your existing /analyse call here
+
 
 
         index = json.load(open("data/dicom_index.json"))
 
-        study_info = next(
-            x for x in index
-            if x["id"] == catalog
-        )
-
         description = study_info["description"]
         study_date = study_info["date"]
         images = study_info["images"]
-
+        
+        
+        
         with app.test_client() as client:
 
             response = client.post(
                 "/analyse",
-                json={
-                    "study": catalog,
-                    "modality": study_info["modality"],
-                    "body": study_info["body"],
-                    "description": description,
-                    "study_date": study_date,
-                    "images": images,
-                    "path": path
-                }
-            )
-            
+            json={
+                "study": catalog,
+                "modality": study_info["modality"],
+                "body": study_info["body"],
+                "description": study_info["description"],
+                "study_date": study_info["date"],
+                "images": study_info["images"],
+                "path": path
+        }
+    )
 
-            results[str(catalog)] = response.get_json()
+    results[str(catalog)] = response.get_json()
+
 
 
     return jsonify({
         "status": "completed",
         "catalogs": results
     })
-    
+
+ 
+ 
+@app.route("/report/<study_id>/text", methods=["GET"])
+def saved_report_text(study_id):
+
+    import os
+
+    filename = f"data/reports/study_{study_id}.txt"
+
+    if not os.path.exists(filename):
+        return jsonify({
+            "status": "error",
+            "message": "Text report not found",
+            "study": study_id
+        }), 404
+
+    with open(filename, "r") as f:
+        text = f.read()
+
+    return text, 200, {"Content-Type": "text/plain; charset=utf-8"}   
+ 
+ 
+ 
     
 # --------------------------------------------------
 # Main

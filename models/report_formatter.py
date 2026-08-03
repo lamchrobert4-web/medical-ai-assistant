@@ -51,20 +51,39 @@ def create_human_report(response):
     )
 
     report.append("")
+    report.append("FINDINGS")
+    report.append("-" * 40)
 
-    if "suspicious_slice" in result:
-        report.append(
-            f"Suspicious slice: {result['suspicious_slice']}"
-        )
+    models = response.get("models", {})
 
-    if "suspicious_slices" in result:
-        slices = [
-            x["slice"]
-            for x in result["suspicious_slices"]
-        ]
-        report.append(
-            f"Suspicious slices: {slices}"
-        )
+    for name, result in models.items():
+
+        report.append("")
+        report.append(name.upper())
+
+        if "finding" in result:
+            report.append(
+                f"Finding: {result['finding']}"
+            )
+
+        if "confidence" in result:
+            report.append(
+                f"Confidence: {result['confidence']}"
+            )
+
+        if "suspicious_slice" in result:
+            report.append(
+                f"Suspicious slice: {result['suspicious_slice']}"
+            )
+
+        if "suspicious_slices" in result:
+            slices = [
+                x["slice"]
+                for x in result["suspicious_slices"]
+            ]
+            report.append(
+                f"Suspicious slices: {slices}"
+            )
 
 
     report.append("")
